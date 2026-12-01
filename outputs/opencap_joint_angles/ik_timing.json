@@ -1,0 +1,149 @@
+{
+ "rows": [
+  {
+   "trial": "subject6/DJ3",
+   "frames": 55,
+   "ik_s": 1.4635052920202725,
+   "load_s": 0.025408374960534275
+  },
+  {
+   "trial": "subject6/walking2",
+   "frames": 83,
+   "ik_s": 1.2558271249872632,
+   "load_s": 0.022802709019742906
+  },
+  {
+   "trial": "subject10/walking1",
+   "frames": 75,
+   "ik_s": 1.244501625013072,
+   "load_s": 0.025351791991852224
+  },
+  {
+   "trial": "subject4/DJ3",
+   "frames": 68,
+   "ik_s": 1.3925339590059593,
+   "load_s": 0.023150250024627894
+  },
+  {
+   "trial": "subject8/DJ3",
+   "frames": 67,
+   "ik_s": 1.1083337090094574,
+   "load_s": 0.024082500021904707
+  },
+  {
+   "trial": "subject7/walking3",
+   "frames": 80,
+   "ik_s": 1.3855785409687087,
+   "load_s": 0.023709457949735224
+  },
+  {
+   "trial": "subject6/STSweakLegs1",
+   "frames": 848,
+   "ik_s": 13.004057292011566,
+   "load_s": 0.024788666982203722
+  },
+  {
+   "trial": "subject4/walkingTS1",
+   "frames": 86,
+   "ik_s": 1.3602488330216147,
+   "load_s": 0.023790125036612153
+  },
+  {
+   "trial": "subject7/walking1",
+   "frames": 79,
+   "ik_s": 1.3009573750314303,
+   "load_s": 0.02343533403472975
+  },
+  {
+   "trial": "subject5/walking2",
+   "frames": 82,
+   "ik_s": 1.5198702089837752,
+   "load_s": 0.023360625025816262
+  },
+  {
+   "trial": "subject9/DJAsym3",
+   "frames": 58,
+   "ik_s": 1.0939779999898747,
+   "load_s": 0.023191792017314583
+  },
+  {
+   "trial": "subject3/STSweakLegs1",
+   "frames": 1312,
+   "ik_s": 22.547826666967012,
+   "load_s": 0.023952708987053484
+  },
+  {
+   "trial": "subject8/DJ2",
+   "frames": 64,
+   "ik_s": 1.1376927919918671,
+   "load_s": 0.03123991604661569
+  },
+  {
+   "trial": "subject2/DJAsym1",
+   "frames": 72,
+   "ik_s": 1.3804207079811022,
+   "load_s": 0.024123541021253914
+  },
+  {
+   "trial": "subject4/squats1",
+   "frames": 808,
+   "ik_s": 14.738201166968793,
+   "load_s": 0.023164749960415065
+  },
+  {
+   "trial": "subject9/DJ3",
+   "frames": 56,
+   "ik_s": 1.0591204580268823,
+   "load_s": 0.023916375008411705
+  },
+  {
+   "trial": "subject11/squats1",
+   "frames": 809,
+   "ik_s": 15.612498875008896,
+   "load_s": 0.024542792001739144
+  },
+  {
+   "trial": "subject4/DJ1",
+   "frames": 66,
+   "ik_s": 1.29752062499756,
+   "load_s": 0.023190999985672534
+  },
+  {
+   "trial": "subject8/squats1",
+   "frames": 793,
+   "ik_s": 13.468651167000644,
+   "load_s": 0.02396483300253749
+  },
+  {
+   "trial": "subject2/DJAsym5",
+   "frames": 68,
+   "ik_s": 1.5556290000095032,
+   "load_s": 0.024805125023704022
+  },
+  {
+   "trial": "subject4/walkingTS3",
+   "frames": 85,
+   "ik_s": 1.375217166962102,
+   "load_s": 0.024390250036958605
+  },
+  {
+   "trial": "subject11/squatsAsym1",
+   "frames": 848,
+   "ik_s": 15.935258958023041,
+   "load_s": 0.024701917020138353
+  },
+  {
+   "trial": "subject11/DJ5",
+   "frames": 55,
+   "ik_s": 1.068885250017047,
+   "load_s": 0.0236623749951832
+  },
+  {
+   "trial": "subject5/DJAsym2",
+   "frames": 66,
+   "ik_s": 1.4437839169986546,
+   "load_s": 0.02409029199043289
+  }
+ ],
+ "ms_per_frame": 17.7689808036804
+}

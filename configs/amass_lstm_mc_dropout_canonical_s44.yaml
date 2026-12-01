@@ -1,0 +1,198 @@
+seed: 44
+gpus:
+- 0
+strategy: auto
+use_wandb: true
+wandb_project: uncertainty-aware-anatomical-mapping
+wandb_name: seed44_canonical_prior_amass_lstm
+wandb_tags:
+- amass
+- lstm
+- mc_dropout
+- canonical_order
+- prior_fixed
+- seed44
+- revision2_seeds
+wandb_log_model: all
+wandb_save_dir: ./wandb_logs
+epochs: 200
+checkpoint_frequency: 30
+batch_size: 64
+accumulate_grad_batches: 1
+num_workers: 16
+patience: 10
+checkpoint_path: ''
+model_type: lstm
+optimizer_config:
+  name: adamw
+  params:
+    lr: 0.0001
+    weight_decay: 0.05
+scheduler_config:
+  name: cosine
+  params:
+    eta_min: 0.0001
+    T_max: 200
+  interval: epoch
+  frequency: 1
+  monitor: val_loss
+monitor: val_loss
+mode: min
+save_top_k: 1
+metrics_fn: masked_mpjpe
+validation: true
+num_joints_in: 20
+num_joints_out: 43
+maxlen: 60
+window_size: 27
+window_size_short: 17
+window_size_long: 33
+dim_feat: 128
+mlp_ratio: 3
+depth: 3
+dim_rep: 128
+num_heads: 4
+dropout: 0.1
+att_fuse: true
+track_alpha: false
+use_root_context: true
+root_joint_indices:
+- 3
+- 4
+- 5
+use_post_smoothing: true
+ema_beta_init: 0.05
+dataset: amass
+data_root: data/training_data_curated_60_openpose
+data_stride_train: 60
+data_stride_test: 60
+sample_stride: 1
+lambda_3d_velocity: 1.0
+lambda_3d_acceleration: 0.5
+lambda_segment_length_consistency: 0.5
+foot_velocity_weight: 3.0
+foot_acceleration_weight: 3.0
+use_weighted_velocity: true
+lambda_n_3d_velocity: 0
+lambda_root_pos: 0
+lambda_scale: 0
+loss_bone_length_prior: 0
+lambda_bone_length_prior: 3.0
+lambda_bone_orientation: 0
+lambda_angle: 1.0
+lambda_mpjpe: 1
+lambda_mu_mse: 0.0
+lambda_var_reg: 0.0
+var_reg_mode: none
+tta: false
+model:
+  output_variance: false
+  var_mode: per_coord
+  var_eps: 1e-6
+  sigma_min_mm: 1.0
+  sigma_max_mm: 100.0
+  var_warmup_epochs: 0
+  var_init_sigma_mm: 10.0
+eval:
+  mc_samples: 50
+  uncertainty_scalar: mean_var
+  outlier_threshold_mm: 50.0
+noise_injection:
+  sigma_mm:
+  - 0.0
+  - 5.0
+  - 10.0
+  - 20.0
+  joint_dropout_prob: 0.0
+  bias:
+    enabled: false
+    joint_indices: []
+    offset_mm:
+    - 0.0
+    - 0.0
+    - 0.0
+augmentation:
+  use_augmentation: true
+  rotation:
+    enabled: true
+    probability: 0.5
+    max_degrees_y: 60
+  scale:
+    enabled: true
+    probability: 0.3
+    min_factor: 0.9
+    max_factor: 1.1
+  noise:
+    enabled: true
+    probability: 0.4
+    magnitude: 0.02
+    per_joint_probability: 0.3
+    anisotropic:
+      enabled: true
+      axis_std:
+      - 0.6
+      - 1.0
+      - 1.4
+    joint_dropout:
+      enabled: true
+      probability: 0.02
+    temporal_spike:
+      enabled: true
+      probability: 0.05
+      max_spikes: 2
+      max_duration: 1
+      magnitude: 0.05
+      axis_std:
+      - 0.6
+      - 1.0
+      - 1.6
+  temporal:
+    enabled: true
+    probability: 0.3
+    reverse: true
+    subsample: true
+    random_start: true
+  mirror:
+    enabled: true
+    probability: 0.5
+  jitter:
+    enabled: false
+    probability: 0.3
+    max_frames_to_drop: 5
+  occlusion:
+    enabled: false
+    probability: 0.3
+    min_keypoints: 1
+    max_keypoints: 5
+    markers_group: true
+    temporal_consistency: true
+    min_duration: 1
+    max_duration: 5
+    frame_occuclion_probability: 0.3
+  shift:
+    enabled: false
+    probability: 0.5
+    max_shift_x: 0.2
+    max_shift_y: 0.0
+    max_shift_z: 0.2
+dim_in: 3
+dim_out: 3
+loss_config:
+  lambda_mpjpe: 1
+  lambda_scale: 0
+  lambda_3d_velocity: 1.0
+  lambda_3d_acceleration: 0.5
+  lambda_segment_length_consistency: 0.5
+  foot_velocity_weight: 3.0
+  foot_acceleration_weight: 3.0
+  use_weighted_velocity: true
+  lambda_bone_length_prior: 3.0
+  lambda_bone_orientation: 0
+  lambda_angle: 1.0
+  lambda_mse: 0
+predictions_output_dir: null
+drop_rate: 0.1
+dataset_type: amass
+hidden_size: 128
+num_layers: 2
+label_order: canonical

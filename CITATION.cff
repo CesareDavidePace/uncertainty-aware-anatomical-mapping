@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code or the trained models, please cite the paper below."
+title: "Knowing which frames to trust: uncertainty-aware quality control for markerless motion analysis"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/CesareDavidePace/uncertainty-aware-anatomical-mapping"
+authors:
+  - family-names: Pace
+    given-names: Cesare Davide
+  - family-names: De Nunzio
+    given-names: Alessandro Marco
+  - family-names: De Stefano
+    given-names: Claudio
+  - family-names: Fontanella
+    given-names: Francesco
+  - family-names: Molinara
+    given-names: Mario
+preferred-citation:
+  type: article
+  title: "Knowing which frames to trust: uncertainty-aware quality control for markerless motion analysis"
+  authors:
+    - family-names: Pace
+      given-names: Cesare Davide
+    - family-names: De Nunzio
+      given-names: Alessandro Marco
+    - family-names: De Stefano
+      given-names: Claudio
+    - family-names: Fontanella
+      given-names: Francesco
+    - family-names: Molinara
+      given-names: Mario
+  journal: "Expert Systems with Applications"
+  status: submitted

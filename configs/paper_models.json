@@ -1,0 +1,117 @@
+[
+  {
+    "name": "lstm_mc_canon_s42",
+    "kind": "mc",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s42.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s42.ckpt"
+    ]
+  },
+  {
+    "name": "lstm_mc_canon_s43",
+    "kind": "mc",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s43.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s43.ckpt"
+    ]
+  },
+  {
+    "name": "lstm_mc_canon_s44",
+    "kind": "mc",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s44.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s44.ckpt"
+    ]
+  },
+  {
+    "name": "lstm_mc_canon_s45",
+    "kind": "mc",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s45.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s45.ckpt"
+    ]
+  },
+  {
+    "name": "lstm_mc_canon_s46",
+    "kind": "mc",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s46.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s46.ckpt"
+    ]
+  },
+  {
+    "name": "lstm_mc_canon_s47",
+    "kind": "mc",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s47.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s47.ckpt"
+    ]
+  },
+  {
+    "name": "deep_ensemble_canon",
+    "kind": "ensemble",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s43.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s43.ckpt",
+      "checkpoints/lstm_s44.ckpt",
+      "checkpoints/lstm_s45.ckpt",
+      "checkpoints/lstm_s46.ckpt",
+      "checkpoints/lstm_s47.ckpt"
+    ]
+  },
+  {
+    "name": "deep_ensemble_canon_loo_s43",
+    "kind": "ensemble",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s43.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s44.ckpt",
+      "checkpoints/lstm_s45.ckpt",
+      "checkpoints/lstm_s46.ckpt",
+      "checkpoints/lstm_s47.ckpt"
+    ]
+  },
+  {
+    "name": "deep_ensemble_canon_loo_s44",
+    "kind": "ensemble",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s43.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s43.ckpt",
+      "checkpoints/lstm_s45.ckpt",
+      "checkpoints/lstm_s46.ckpt",
+      "checkpoints/lstm_s47.ckpt"
+    ]
+  },
+  {
+    "name": "deep_ensemble_canon_loo_s45",
+    "kind": "ensemble",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s43.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s43.ckpt",
+      "checkpoints/lstm_s44.ckpt",
+      "checkpoints/lstm_s46.ckpt",
+      "checkpoints/lstm_s47.ckpt"
+    ]
+  },
+  {
+    "name": "deep_ensemble_canon_loo_s46",
+    "kind": "ensemble",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s43.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s43.ckpt",
+      "checkpoints/lstm_s44.ckpt",
+      "checkpoints/lstm_s45.ckpt",
+      "checkpoints/lstm_s47.ckpt"
+    ]
+  },
+  {
+    "name": "deep_ensemble_canon_loo_s47",
+    "kind": "ensemble",
+    "config": "configs/amass_lstm_mc_dropout_canonical_s43.yaml",
+    "ckpts": [
+      "checkpoints/lstm_s43.ckpt",
+      "checkpoints/lstm_s44.ckpt",
+      "checkpoints/lstm_s45.ckpt",
+      "checkpoints/lstm_s46.ckpt"
+    ]
+  }
+]

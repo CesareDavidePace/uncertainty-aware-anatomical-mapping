@@ -1,0 +1,15 @@
+Uncertainty-aware quality control for markerless motion analysis
+Copyright 2026 Cesare Davide Pace, Alessandro Marco De Nunzio, Claudio De Stefano,
+Francesco Fontanella, Mario Molinara
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The trained models in checkpoints/ were trained on the publicly released datasets of the
+marker enhancer (https://github.com/stanfordnmbl/marker-enhancer, Apache License 2.0;
+A. Falisse et al., "Marker data enhancement for markerless motion capture", IEEE Transactions
+on Biomedical Engineering, 2025), using the subject split released in that repository. The
+datasets themselves are not included; their original publications are listed in that repository.
+
+The evaluation uses the OpenCap LabValidation dataset (https://simtk.org/projects/opencap;
+S. D. Uhlrich et al., "OpenCap: Human movement dynamics from smartphone videos",
+PLOS Computational Biology, 2023), which is not included.

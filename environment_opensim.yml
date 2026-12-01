@@ -1,0 +1,10 @@
+# OpenSim environment, used only by opencap_eval/ik_run.py and opencap_eval/ik_timing.py.
+# Tested with OpenSim 4.5.2, Python 3.11, numpy 1.25.
+name: uam-opensim
+channels:
+  - opensim-org
+  - conda-forge
+dependencies:
+  - python=3.11
+  - opensim=4.5
+  - numpy<2

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+# datasets (not redistributed) and large intermediate files
+/data/
+/wandb_logs/
+/lightning_logs/
+outputs/**/*.npz
+outputs/opencap_ik_model/trc/
+outputs/opencap_ik_model/ik/
+outputs/*_boot/
+# generated tables and figures
+/paper/

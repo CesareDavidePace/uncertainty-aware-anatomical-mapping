@@ -1,0 +1,29 @@
+{
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "processor": "arm",
+ "torch": "2.15.0",
+ "threads": 4,
+ "n_windows": 400,
+ "n_frames": 24000,
+ "cpu": {
+  "params_per_network": 378113,
+  "weights_mb_per_network": 1.4423866271972656,
+  "single_pass_ms_per_frame": 0.012399626709035752,
+  "mc_M10_ms_per_frame": 0.056054546873686675,
+  "mc_M20_ms_per_frame": 0.10452101041543453,
+  "mc_M50_ms_per_frame": 0.25367867708458414,
+  "ensemble5_ms_per_frame": 0.028113767376150157,
+  "ensemble5_weights_mb": 7.211933135986328
+ },
+ "mps": {
+  "params_per_network": 378113,
+  "weights_mb_per_network": 1.4423866271972656,
+  "single_pass_ms_per_frame": 0.0005818628730291191,
+  "mc_M10_ms_per_frame": 0.004607602415489964,
+  "mc_M20_ms_per_frame": 0.00875683683504273,
+  "mc_M50_ms_per_frame": 0.02131686979312993,
+  "ensemble5_ms_per_frame": 0.0018744132078912419,
+  "ensemble5_weights_mb": 7.211933135986328
+ },
+ "peak_rss_mb_process": 1537.921875
+}

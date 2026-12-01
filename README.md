@@ -1,5 +1,7 @@
 # Knowing which frames to trust: uncertainty-aware quality control for markerless motion analysis
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24724266.svg)](https://doi.org/10.5281/zenodo.24724266)
+
 Code, trained models and result files for the paper
 
 > C. D. Pace, A. M. De Nunzio, C. De Stefano, F. Fontanella, M. Molinara.
@@ -150,7 +152,8 @@ LabValidation data are subject to the terms of their SimTK release.
 
 ## Citation
 
-If you use this code or the trained models, please cite the paper (see `CITATION.cff`) and
+If you use this code or the trained models, please cite the paper and this archive (Zenodo,
+doi:10.5281/zenodo.24724266; see `CITATION.cff`), and
 
 * A. Falisse, S. D. Uhlrich, A. S. Chaudhari, J. L. Hicks, S. L. Delp. Marker data enhancement for
   markerless motion capture. *IEEE Transactions on Biomedical Engineering*, 2025.

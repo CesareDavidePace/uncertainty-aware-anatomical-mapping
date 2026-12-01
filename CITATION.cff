@@ -3,6 +3,9 @@ message: "If you use this code or the trained models, please cite the paper belo
 title: "Knowing which frames to trust: uncertainty-aware quality control for markerless motion analysis"
 type: software
 license: Apache-2.0
+version: "1.0.2"
+doi: 10.5281/zenodo.24724266
+date-released: 2026-12-01
 repository-code: "https://github.com/CesareDavidePace/uncertainty-aware-anatomical-mapping"
 authors:
   - family-names: Pace

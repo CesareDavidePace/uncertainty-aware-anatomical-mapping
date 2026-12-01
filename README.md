@@ -23,12 +23,25 @@ pipeline (IK marker residual, temporal checks) and with joint angles from OpenSi
 | `checkpoints/` | The six trained LSTMs, `lstm_s42.ckpt` ... `lstm_s47.ckpt` (weights and hyper-parameters, 4 MB each) |
 | `training_domain/` | Evaluation on the test split of the training data (metrics, subject-cluster bootstrap, composition analysis) |
 | `opencap_eval/` | Evaluation on OpenCap LabValidation videos: inference, error protocols, QC comparators, OpenSim IK, hybrid mode, joint angles, calibration, cost, tables and figures |
+| `examples/predict_trc.py` | Landmarks, per-frame uncertainty and keep/flag decisions for one OpenCap TRC file |
 | `reproduce/` | Four scripts that run the whole pipeline in order |
 | `outputs/` | Result files (JSON) behind every number of the paper, so that tables can be regenerated without data |
 
 Models: MC dropout uses the LSTM trained with seed 42 (50 stochastic passes); the deep ensemble
 uses the five LSTMs trained with seeds 43–47. All six share the same recipe and differ only in the
 seed; the six seeds together are used for the seed analysis of MC dropout.
+
+## Quick start: flag frames of a new trial
+
+```bash
+python examples/predict_trc.py path/to/<trial>_videoAndMocap.trc --estimator ensemble --coverage 0.75 --out-dir out/
+```
+
+The input is a TRC file with the 20 OpenCap video keypoints. The script writes the 43 predicted
+landmarks with their variance (`out/<trial>_landmarks.npz`) and, for every frame, the uncertainty
+score u_t, its percentile within the trial and a keep/flag decision at the chosen coverage
+(`out/<trial>_frames.csv`). It needs only the main environment and the checkpoints in this
+repository (CPU, a few seconds per trial).
 
 ## Installation
 
@@ -123,9 +136,9 @@ resample participants (1,000 resamples, seed 20260727).
   This is a historical name: the training data are the marker-enhancer datasets of Falisse et al.
   (2025), not AMASS.
 * Output folders named `revision2_*` hold the training-domain results of the final models.
-* Checkpoints are loaded with `PoseBaselinePL.load_from_checkpoint`; `opencap_eval/run_inference.py`
-  (`load_model`, `predict_mc`, `predict_ensemble`) shows how to run the models on new keypoints:
-  input keypoints in metres, y-up, centred on the mid-hip, in 60-frame windows at 60 Hz.
+* Checkpoints are loaded with `opencap_eval/run_inference.load_model`; the model input is 60-frame
+  windows at 60 Hz of the 20 keypoints in metres, y-up, centred on the mid-hip; the output
+  landmarks are centred on the mid-point of the two ASIS (see `examples/predict_trc.py`).
 
 ## License and third-party material
 

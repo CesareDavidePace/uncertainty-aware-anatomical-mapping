@@ -18,7 +18,7 @@ def ci(k, d, n, src, nt=None):
 
 # design: configuration of the networks, K.json, meta blocks
 y = open(ROOT + "/configs/lstm_s43.yaml").read(); Y = lambda k, i=0: re.findall(rf"^\s*{k}: ([\d.]+)\s*$", y, re.M)[i]
-for k, n in (("num_joints_in", "keypoints"), ("num_joints_out", "landmarks"), ("maxlen", "window"), ("hidden_size", "hidden"), ("drop_rate", "dropout"), ("weight_decay", "wd"), ("batch_size", "batch"), ("epochs", "epochs"), ("patience", "patience"), ("max_degrees_y", "rotation"), ("min_factor", "scalemin"), ("max_factor", "scalemax"), ("lambda_3d_velocity", "lambdav"), ("lambda_bone_length_prior", "lambdab")): put("design." + n, Y(k), "configs/lstm_s43.yaml")
+for k, n in (("num_joints_in", "keypoints"), ("num_joints_out", "landmarks"), ("maxlen", "window"), ("hidden_size", "hidden"), ("depth", "layers"), ("drop_rate", "dropout"), ("weight_decay", "wd"), ("batch_size", "batch"), ("epochs", "epochs"), ("patience", "patience"), ("max_degrees_y", "rotation"), ("min_factor", "scalemin"), ("max_factor", "scalemax"), ("lambda_3d_velocity", "lambdav"), ("lambda_bone_length_prior", "lambdab")): put("design." + n, Y(k), "configs/lstm_s43.yaml")
 mir = y[y.index("  mirror:"):]; put("design.mirrorp", re.search(r"probability: ([\d.]+)", mir).group(1), "configs/lstm_s43.yaml"); lr = float(Y("lr")); assert lr == 1e-4; put("design.lr", "$10^{-4}$", "configs/lstm_s43.yaml")
 KJ = {q: json.load(open(f"{ROOT}/results/revision/position_new_{q}/K.json")) for q in "ABC"}; k0 = ME["meta"]["K"]; w = int(Y("maxlen")); put("design.K", str(k0), "mechanism.json meta"); put("design.stride", str(w - k0), "window - K"); put("design.Kfirst", str(k0 + 1), "K + 1")
 [put(f"design.K.{q}", str(KJ[q]["K"]), f"results/revision/position_new_{q}/K.json") for q in "ABC"]; put("design.passes", str(MC["meta"]["mc_samples"]), "mc_seeds.json"); put("design.nboot", str(CL["meta"]["n_boot"]), "claims_server.json"); put("design.datasets", str(SP["meta"]["datasets"]), "split_error.json")
@@ -37,6 +37,7 @@ for q, n in (("A", "A"), ("B", "B"), ("C", "C"), ("v0.3", "v03")):
 z = VE["W"]; assert z["frames"] == F["A|W"] and all(z["ours_minus_v03_mm"][q]["ci_95"][0] > 0 and abs(z["error_mm"][q]["estimate"] - CL["cells"][f"{q}|W"]["gain50 RR, u_t"]["error_all"]["estimate"]) < 1e-6 for q in "ABC"); ci("v03.video", z["error_mm"]["v0.3"], 1, "v03_video_error.json"); [ci(f"v03.minus.{q}", z["ours_minus_v03_mm"][q], 1, "v03_video_error.json") for q in "ABC"]
 for q in "ABC":
     c = CL["cells"][f"{q}|W"]; S = "claims_server.json"; X = CL["across"][q]; RR, UH = X["RR: advantage of the ensemble"], X["Uhl: advantage of the ensemble"]
+    [put(f"abs.{b}.{q}", s(c["gain50 RR, u_t"][k]["estimate"], 1), S) for b, k in (("global", "global_selection"), ("within", "within_trial"))]
     for t, k, n in (("rr", "RR, u_t", 2), ("mc", "RR, MC", 2), ("uhl", "Uhl, u_t", 2), ("ang", "ang, u_t", 2)):
         z = c["gain50 " + k]
         for a, b in (("error_all", "all"), ("global_selection", "global"), ("within_trial", "within"), ("global_minus_within", "diff")): ci(f"gain.{t}.{b}.{q}", z[a], 1 if b == "all" else n, S)

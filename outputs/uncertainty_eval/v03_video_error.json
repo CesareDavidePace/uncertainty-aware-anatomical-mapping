@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "n_boot": 2000,
+  "seed": 20260727,
+  "configuration": "HRNet__2-cameras",
+  "landmarks": 17,
+  "average": "mean over frames, as Table 1",
+  "v03_inference": "whole trial, one sequence",
+  "v03_windows": "none: keypoints of the whole released trial, resampled to 60 Hz, one LSTM sequence from its first frame; only the frames scored are selected afterwards",
+  "v03_preprocessing": "15 keypoints minus midHip, divided by height; height (m) and mass (kg) appended; training mean and SD; output times height (opencap-core e5d29f1, utilsAugmenter.py)",
+  "control_max_difference_mm": 5.848431783306296e-08
+ },
+ "mac_qc_v03": {
+  "W": {
+   "frames": 40145,
+   "mean_of_trial_means_mm": {
+    "estimate": 37.55880399498384,
+    "ci_95": [
+     32.787816624476065,
+     43.08799879333951
+    ]
+   },
+   "server_minus_mac_mm": -0.0018435187225591676
+  },
+  "S": {
+   "frames": 42030,
+   "mean_of_trial_means_mm": {
+    "estimate": 37.39324948901837,
+    "ci_95": [
+     32.68812161131039,
+     42.793727576840425
+    ]
+   },
+   "server_minus_mac_mm": -0.002949579061883867
+  }
+ },
+ "W": {
+  "frames": 40148,
+  "trials": 160,
+  "participants": 10,
+  "error_mm": {
+   "v0.3": {
+    "estimate": 38.932352932644456,
+    "ci_95": [
+     33.63767186376732,
+     45.935993507523634
+    ]
+   },
+   "A": {
+    "estimate": 41.495195868814136,
+    "ci_95": [
+     36.17882059216934,
+     48.17957633751283
+    ]
+   },
+   "B": {
+    "estimate": 40.70620291824774,
+    "ci_95": [
+     35.60225302190743,
+     47.15054795345882
+    ]
+   },
+   "C": {
+    "estimate": 41.606976726680585,
+    "ci_95": [
+     36.04683029525003,
+     48.62416716495903
+    ]
+   }
+  },
+  "ours_minus_v03_mm": {
+   "A": {
+    "estimate": 2.5628429361696803,
+    "ci_95": [
+     1.7008843145818617,
+     3.4570307404849965
+    ],
+    "ci_excludes_0": true,
+    "bootstrap_median": 2.5604009192851294
+   },
+   "B": {
+    "estimate": 1.7738499856032846,
+    "ci_95": [
+     0.8384245961583868,
+     2.632012399822234
+    ],
+    "ci_excludes_0": true,
+    "bootstrap_median": 1.819591050050974
+   },
+   "C": {
+    "estimate": 2.6746237940361297,
+    "ci_95": [
+     1.8370841385126022,
+     3.4252325015850387
+    ],
+    "ci_excludes_0": true,
+    "bootstrap_median": 2.6805308539031785
+   }
+  },
+  "v03_mean_of_trial_means_mm": {
+   "estimate": 37.55696047626128,
+   "ci_95": [
+    32.78847083600731,
+    43.088467689136756
+   ]
+  }
+ },
+ "S": {
+  "frames": 42043,
+  "trials": 160,
+  "participants": 10,
+  "error_mm": {
+   "v0.3": {
+    "estimate": 38.791235512849894,
+    "ci_95": [
+     33.57696466999832,
+     45.59927283767207
+    ]
+   },
+   "A": {
+    "estimate": 40.735946611177084,
+    "ci_95": [
+     35.70538312509095,
+     47.12086032413941
+    ]
+   },
+   "B": {
+    "estimate": 40.05562783943479,
+    "ci_95": [
+     35.24742611788923,
+     46.079673205751305
+    ]
+   },
+   "C": {
+    "estimate": 40.78510118010008,
+    "ci_95": [
+     35.59110098550581,
+     47.32119654727527
+    ]
+   }
+  },
+  "ours_minus_v03_mm": {
+   "A": {
+    "estimate": 1.9447110983271898,
+    "ci_95": [
+     1.0122303324703321,
+     2.8292842815113475
+    ],
+    "ci_excludes_0": true,
+    "bootstrap_median": 1.9508887406632098
+   },
+   "B": {
+    "estimate": 1.2643923265848969,
+    "ci_95": [
+     0.14281300180337766,
+     2.1607256848461844
+    ],
+    "ci_excludes_0": true,
+    "bootstrap_median": 1.3266689231733793
+   },
+   "C": {
+    "estimate": 1.9938656672501835,
+    "ci_95": [
+     1.2832699796215574,
+     2.718509154264792
+    ],
+    "ci_excludes_0": true,
+    "bootstrap_median": 1.9971251895432616
+   }
+  },
+  "v03_mean_of_trial_means_mm": {
+   "estimate": 37.39029990995649,
+   "ci_95": [
+    32.68669283252161,
+    42.79211140970193
+   ]
+  }
+ }
+}

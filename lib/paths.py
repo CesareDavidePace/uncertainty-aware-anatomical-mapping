@@ -6,7 +6,7 @@ described in the README (everything under ``data/`` and ``checkpoints/`` in the 
   ENHANCER_DATA_DIR    marker-enhancer training data (folder with h5_dataset*_60_openpose/)
   ENHANCER_SPLIT_FILE  subject split of the marker enhancer (subjectSplit_curated.npy)
   LABVALIDATION_DIR    OpenCap LabValidation dataset (LabValidation_withoutVideos/)
-  UAM_CKPT_DIR         trained models (lstm_s42.ckpt ... lstm_s47.ckpt)
+  UAM_CKPT_DIR         trained models (lstm_s43.ckpt ... lstm_s57.ckpt)
 """
 from __future__ import annotations
 
@@ -20,10 +20,10 @@ ENHANCER_SPLIT_FILE = os.environ.get("ENHANCER_SPLIT_FILE")
 LABVALIDATION_DIR = os.environ.get("LABVALIDATION_DIR", os.path.join(DATA_DIR, "LabValidation_withoutVideos"))
 CKPT_DIR = os.environ.get("UAM_CKPT_DIR", os.path.join(REPO, "checkpoints"))
 
-# LSTM models of the paper: MC dropout uses seed 42 (and seeds 42-47 for the seed analysis);
-# the deep ensemble uses the five members trained with seeds 43-47.
-MC_SEEDS = (42, 43, 44, 45, 46, 47)
-MC_SEED = 42
+# Default networks: series A, seeds 43-47 (the deep ensemble); MC dropout uses the same five networks,
+# one at a time (MC_SEED is the default of the single-network functions). Series B is 48-52, series C 53-57.
+MC_SEEDS = (43, 44, 45, 46, 47)
+MC_SEED = 43
 ENSEMBLE_SEEDS = (43, 44, 45, 46, 47)
 
 

@@ -2,13 +2,15 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
-# datasets (not redistributed) and large intermediate files
+# datasets and OpenCap networks (not redistributed), large intermediate files
 /data/
 /wandb_logs/
 /lightning_logs/
 outputs/**/*.npz
-outputs/opencap_ik_model/trc/
-outputs/opencap_ik_model/ik/
-outputs/*_boot/
-# generated tables and figures
-/paper/
+outputs/**/cache/
+outputs/uncertainty_eval/v0.3_lower/
+outputs/opencap_seeds/
+results/revision/new_*/
+# generated files
+/paper/pitfalls/numbers.tex
+/paper/pitfalls/figures/

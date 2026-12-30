@@ -1,5 +1,5 @@
 """Model uncertainty vs OpenSim IK marker error computed on the model's own markers
-(HRNet 2 cameras; ensemble and MC seed 42), target = the model's own error on the 17
+(HRNet 2 cameras; ensemble and MC dropout, first seed), target = the model's own error on the 17
 lower-body + trunk landmarks. Same frames for every method (inside the IK window of all runs).
 
 Scores: unc (matched-17 variance), ik_rms / ik_max (IK on the model markers, all 43 tasks),
@@ -125,7 +125,7 @@ def main():
     T = [f"# Model uncertainty vs IK error on the model's markers (HRNet 2 cameras)\n",
          f"{res['n_common_ik_frames']} of {n} frames (inside the IK window of every run). Target: the model's own error, "
          "17 lower-body + trunk landmarks. Main metric: ρ within trial; global ρ secondary.\n"]
-    for tag, title in (("en", "Ensemble (5 members, seeds 43–47)"), ("mc", "MC dropout, seed 42")):
+    for tag, title in (("en", "Ensemble (5 members, seeds 43–47)"), ("mc", "MC dropout, first seed")):
         r = res[tag]
         T.append(f"## {title}\n\nMean IK RMS: model markers {r['mean_ik_rms_model_mm']:.1f} mm, "
                  f"augmenter markers {r['mean_ik_rms_augmenter_mm']:.1f} mm.\n")

@@ -1,159 +1,147 @@
-# Knowing which frames to trust: uncertainty-aware quality control for markerless motion analysis
+# Evaluating frame-wise uncertainty in markerless motion analysis
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24724266.svg)](https://doi.org/10.5281/zenodo.24724266)
-
-Code, trained models and result files for the paper
+Code, trained networks and result files for a study of how the predictive uncertainty of a
+keypoint-to-landmark network is evaluated: how frames are selected, how the recurrent network is run
+on windows, and how much of its error the members of an ensemble share.
 
 > C. D. Pace, A. M. De Nunzio, C. De Stefano, F. Fontanella, M. Molinara.
-> *Knowing which frames to trust: uncertainty-aware quality control for markerless motion analysis.*
-> Submitted to Expert Systems with Applications.
+> *Evaluating Frame-Wise Uncertainty in Markerless Motion Analysis: Selection, Window Inference and
+> Shared Error.* Manuscript in preparation.
 
-The system maps the 20 video keypoints of a markerless pipeline (OpenCap) to 43 anatomical
-landmarks with an LSTM, estimates a per-frame uncertainty with MC dropout or a deep ensemble, and
-uses it to flag the frames whose landmarks (and joint angles) should not be trusted. It is trained
-on the public marker-enhancer data of Falisse et al. (2025) and evaluated on real videos of the
-OpenCap LabValidation dataset against motion capture, together with the existing checks of the
-pipeline (IK marker residual, temporal checks) and with joint angles from OpenSim inverse kinematics.
+An LSTM maps the 20 video keypoints of a markerless pipeline (OpenCap) to 43 anatomical landmarks.
+Its per-frame uncertainty comes from a deep ensemble or from MC dropout. The networks are trained on
+the public marker-enhancer data of Falisse et al. (2025) and evaluated on the smartphone videos of
+OpenCap LabValidation (ten adults) against motion capture.
+
+> **Releases v1.0.0–v1.0.2 are superseded.** Their networks (seeds 42–47) were trained with an
+> incorrect left–right mirroring in the data augmentation. The augmentation has been corrected
+> (`lib/data/pose_augmentation.py`) and all networks have been trained again. `lstm_s43.ckpt` to
+> `lstm_s47.ckpt` have the same names as before but are different networks. Results of the two
+> versions must not be mixed.
 
 ## Contents
 
 | Path | What it contains |
 |---|---|
-| `lib/` | Model (`model/pose_baseline.py`), losses, data module, MC-dropout inference, reliability metrics |
-| `train_al.py` | Training entry point |
-| `configs/` | Configurations of the six trained LSTMs (`*_canonical_s42.yaml` ... `s47`) and `paper_models.json` (model specs for the training-domain evaluation) |
-| `checkpoints/` | The six trained LSTMs, `lstm_s42.ckpt` ... `lstm_s47.ckpt` (weights and hyper-parameters, 4 MB each) |
-| `training_domain/` | Evaluation on the test split of the training data (metrics, subject-cluster bootstrap, composition analysis) |
-| `opencap_eval/` | Evaluation on OpenCap LabValidation videos: inference, error protocols, QC comparators, OpenSim IK, hybrid mode, joint angles, calibration, cost, tables and figures |
-| `examples/predict_trc.py` | Landmarks, per-frame uncertainty and keep/flag decisions for one OpenCap TRC file |
-| `reproduce/` | Four scripts that run the whole pipeline in order |
-| `outputs/` | Result files (JSON) behind every number of the paper, so that tables can be regenerated without data |
+| `checkpoints/` | Fifteen LSTMs, `lstm_s43.ckpt` to `lstm_s57.ckpt` (weights and hyper-parameters) |
+| `configs/` | Training configuration of each network (only the seed and the run name differ) |
+| `train_al.py`, `lib/` | Training, model, losses, data module, MC-dropout inference, reliability metrics |
+| `training_domain/` | Uncertainty and error against the position in the window (choice of the warm-up) |
+| `opencap_eval/` | Inference on the videos, error definitions, calibration, OpenSim inverse kinematics, joint angles |
+| `opencap_eval/uncertainty_eval/` | The analyses of the paper |
+| `opencap_eval/oracle_keypoints/` | Reference body poses and noise-free keypoints computed from motion capture |
+| `examples/predict_trc.py` | Landmarks and frame-wise uncertainty for one OpenCap TRC file |
+| `outputs/`, `results/` | Result files (JSON, CSV) behind the numbers of the paper |
+| `paper/pitfalls/` | Scripts that read the result files and write the numbers and the figures of the paper |
+| `reproduce/` | The commands of the whole pipeline, in order |
 
-Models: MC dropout uses the LSTM trained with seed 42 (50 stochastic passes); the deep ensemble
-uses the five LSTMs trained with seeds 43–47. All six share the same recipe and differ only in the
-seed; the six seeds together are used for the seed analysis of MC dropout.
+The networks form three independent series of five seeds: **A** (43–47, primary), **B** (48–52) and
+**C** (53–57). An ensemble is the five networks of a series; MC dropout uses the same networks one at
+a time, with 50 stochastic passes.
 
-## Quick start: flag frames of a new trial
+## Quick start
 
 ```bash
-python examples/predict_trc.py path/to/<trial>_videoAndMocap.trc --estimator ensemble --coverage 0.75 --out-dir out/
+python examples/predict_trc.py path/to/<trial>_videoAndMocap.trc --estimator ensemble --coverage 0.5 --out-dir out/
 ```
 
-The input is a TRC file with the 20 OpenCap video keypoints. The script writes the 43 predicted
-landmarks with their variance (`out/<trial>_landmarks.npz`) and, for every frame, the uncertainty
-score u_t, its percentile within the trial and a keep/flag decision at the chosen coverage
-(`out/<trial>_frames.csv`). It needs only the main environment and the checkpoints in this
-repository (CPU, a few seconds per trial).
+The input is a TRC file with the 20 OpenCap video keypoints. The script writes the 43 landmarks and
+their variance (`out/<trial>_landmarks.npz`) and, for every frame, the uncertainty score, its
+percentile within the trial and a keep/flag decision (`out/<trial>_frames.csv`). The first 19 frames
+have no score, because the network has not yet seen enough context. The score ranks the frames of a
+trial. It is not an error bar.
 
 ## Installation
 
-Two Python environments are needed: one for the model and the analyses, one with OpenSim for
-inverse kinematics (only for `opencap_eval/ik_run.py` and `opencap_eval/ik_timing.py`).
+Two Python environments are needed: one for the networks and the analyses, one with OpenSim (only
+for `opencap_eval/ik_run.py` and the `body_poses*.py` scripts).
 
 ```bash
-# main environment (Python 3.10-3.11)
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate      # Python 3.10-3.11
 pip install -r requirements.txt
 
-# OpenSim environment
-conda env create -f environment_opensim.yml   # creates the env "uam-opensim"
+conda env create -f environment_opensim.yml            # creates the env "uam-opensim"
 ```
-
-The code was run with Python 3.11, PyTorch 2.x and PyTorch Lightning 2.x on macOS (Apple
-silicon, CPU) for all video analyses, and on Linux with NVIDIA GPUs for training.
 
 ## Data
 
-Neither dataset is redistributed here. Place them under `data/` (or point the environment
-variables in `lib/paths.py` to them):
+Nothing here redistributes the datasets or the OpenCap networks. Expected layout (or set the
+environment variables listed in `lib/paths.py`):
 
 ```
 data/
 ├── training_data_curated_60_openpose/      # marker-enhancer training data
-│   ├── h5_dataset0_60_openpose/
-│   └── ...
+│   ├── h5_dataset0_60_openpose/ ...
 ├── subjectSplit_curated.npy                # subject split of the marker enhancer
 └── LabValidation_withoutVideos/            # OpenCap LabValidation
-    ├── subject2/
-    └── ...
+    ├── subject2/ ...
 ```
 
-* **Training data** (13 public datasets): download the datasets linked in the README of the
-  [marker-enhancer repository](https://github.com/stanfordnmbl/marker-enhancer) (Falisse et al.,
-  2025) into `data/training_data_curated_60_openpose/`, and take `Data/subjectSplit_curated.npy`
-  from the same repository. Only needed to retrain or to rerun `reproduce/2_training_domain.sh`.
-* **OpenCap LabValidation**: download the LabValidation data without videos from the
-  [OpenCap project on SimTK](https://simtk.org/projects/opencap) (Uhlrich et al., 2023) into
-  `data/LabValidation_withoutVideos/`. The analyses use the released video keypoints, marker
-  trajectories, scaled OpenSim models, IK setups and motion-capture IK in that folder.
+* **Training data** (13 public datasets): follow the README of the
+  [marker-enhancer repository](https://github.com/stanfordnmbl/marker-enhancer), which also holds
+  `Data/subjectSplit_curated.npy`.
+* **OpenCap LabValidation**: data without videos, from the
+  [OpenCap project on SimTK](https://simtk.org/projects/opencap).
+* **OpenCap v0.3 marker enhancer** (used for comparison): copy the `v0.3_lower` folder of the LSTM
+  marker augmenter of [opencap-core](https://github.com/stanfordnmbl/opencap-core) to both
+  `outputs/uncertainty_eval/v0.3_lower/` and `outputs/oracle_keypoints/cache/opencap_lstm/v0.3_lower/`
+  (files `model.json`, `weights.h5`, `mean.npy`, `std.npy`).
 
-Environment variables (all optional): `ENHANCER_DATA_DIR`, `ENHANCER_SPLIT_FILE`,
-`LABVALIDATION_DIR`, `UAM_CKPT_DIR`, `UAM_PAPER_DIR` (where tables and figures are written).
-
-## Reproducing the paper
-
-Run from the repository root.
+## Reproducing the results
 
 ```bash
-# 1. (optional) retrain the six LSTMs; the released checkpoints are already in checkpoints/
-GPU=0 bash reproduce/1_train.sh
+bash reproduce/4_numbers_figures.sh         # numbers and figures from the result files, no data needed
 
-# 2. training-domain evaluation (Table 2; Sections S2, S6); GPU recommended
-GPU=0 bash reproduce/2_training_domain.sh
-
-# 3. video evaluation on OpenCap LabValidation (Tables 3-6; Figures 2-3; Sections S3-S5, S8)
-PY=python OSIM_PY=$(conda run -n uam-opensim which python) WORKERS=8 bash reproduce/3_video.sh
-
-# 4. tables and figures
-bash reproduce/4_tables_figures.sh
+GPU=0 bash reproduce/1_train.sh             # optional: train the fifteen networks again
+bash reproduce/2_training_domain.sh         # training corpus
+PY=python OSIM_PY=<python of the OpenSim environment> W=8 bash reproduce/3_video.sh
 ```
 
-Step 4 alone regenerates the tables from the result files in `outputs/`; the figures also need the
-frame-wise predictions written by step 3 (`outputs/opencap_seeds/*.npz`, about 0.6 GB for the
-primary configuration). Step 3 takes a few hours on a laptop CPU, most of it OpenSim IK (17.8 ms
-per frame and fit; 30 IK batches of 160 trials).
+Steps 1 to 3 overwrite the result files. The released files were computed on Linux with OpenSim
+4.5.1. The analyses were run one at a time; the scripts of steps 1 to 3 collect their commands in
+order and have not been run from start to end in this form. MC dropout is random and the inverse
+kinematics depends slightly on the platform, so small differences are expected.
 
-### Where each result comes from
-
-| Paper | Script | Result file |
+| Result | Script | Result file |
 |---|---|---|
-| Table 2 (training domain) | `training_domain/recompute_amass.py`, `aggregate_seeds.py`, `analyze_composition.py` | `outputs/revision2_final/`, `outputs/revision2_composition_final/` |
-| Table 3, Fig. 2 (own-error ranking on video) | `opencap_eval/run_seeds_opencap.py`, `headline_numbers.py`, `paper_figures.py` | `outputs/opencap_seeds/`, `outputs/headline_numbers/` |
-| Table 4 (self-check against the IK residual) | `opencap_eval/ik_model_analysis.py`, `hybrid_selfcheck.py`, `ensemble_loo_opencap.py` | `outputs/opencap_ik_model/`, `outputs/opencap_hybrid/`, `outputs/opencap_loo/` |
-| Table 5, Fig. 3 (augmenter QC) | `opencap_eval/qc_baselines.py`, `qc_baselines_table.py` | `outputs/opencap_qc_baselines/` |
-| Section 5.5 (hybrid vs monitor mode) | `opencap_eval/hybrid.py` | `outputs/opencap_hybrid/hybrid.json` |
-| Table 6 (joint angles) | `opencap_eval/joint_angles.py`, `joint_angles_members.py`, `ik_timing.py` | `outputs/opencap_joint_angles/` |
-| Section 5.7, S4 (calibration) | `opencap_eval/calibration.py` | `outputs/opencap_calibration/` |
-| Section 5.7, S8 (cost) | `opencap_eval/benchmark_cost.py` | `outputs/benchmark_cost/` |
-| Supplementary S1 (legacy models, results only) | – | `outputs/revision2_amass_recomputed/summary.json` |
+| Warm-up length | `training_domain/position_in_clip.py` | `results/revision/position_new_{A,B,C}/` |
+| Error on test, validation and training subjects | `uncertainty_eval/split_error.py` | `split_error.json` |
+| Size of the corpus | `uncertainty_eval/corpus_counts.py` | `corpus_counts.json` |
+| Selection over all frames or within the trial; estimators with and without warm-up | `uncertainty_eval/claims.py` (through `ik_server.py claims`) | `claims_server.json` |
+| The same in nine detector and camera configurations | `uncertainty_eval/claims9.py`, `ause9.py` | `claims_configs.json`, `ause_configs.json` |
+| Sampling seed of MC dropout | `uncertainty_eval/mc_seeds.py` | `mc_seeds.json` |
+| Shared error of the ensemble | `uncertainty_eval/shared.py`, `shared9.py` | `configs9/shared_*.json` |
+| Calibration | `uncertainty_eval/calibration_server.py` | `calibration_server.json` |
+| Does the shared error explain the ranking? | `uncertainty_eval/mechanism.py` | `mechanism.json` |
+| Keypoint speed and inverse-kinematics residual | `uncertainty_eval/ik_tables.py` | `simple_signals.json` |
+| OpenCap v0.3 on the same frames | `uncertainty_eval/v03_video.py` | `v03_video_error.json` |
 
-Common definitions: the frame set F (42,043 frames, 160 trials, 10 participants; HRNet, two
-cameras) is written by `headline_numbers.py` to `outputs/headline_numbers/frame_set_F.npy`;
-error and uncertainty are computed on the 17 lower-body and trunk landmarks; bootstrap intervals
-resample participants (1,000 resamples, seed 20260727).
+Result files without a folder are in `outputs/uncertainty_eval/`. `claims.json`, `qc_v03.json` and
+`checks/` hold the same analyses run on a second machine (macOS); the scripts read them only for
+comparison.
 
 ## Naming notes
 
-* Some file and folder names contain `amass` (for example `lib/data/amass/`, `configs/amass_*`).
-  This is a historical name: the training data are the marker-enhancer datasets of Falisse et al.
-  (2025), not AMASS.
-* Output folders named `revision2_*` hold the training-domain results of the final models.
-* Checkpoints are loaded with `opencap_eval/run_inference.load_model`; the model input is 60-frame
-  windows at 60 Hz of the 20 keypoints in metres, y-up, centred on the mid-hip; the output
-  landmarks are centred on the mid-point of the two ASIS (see `examples/predict_trc.py`).
+* In the result files, `W` is inference with warm-up (at least 19 previous frames), `S` inference on
+  separate 60-frame windows, `S19` the latter on the frames of `W`. `RR` is the root-relative error,
+  `Uhl` the error after the time-lag and offset alignment of Uhlrich et al. (2023).
+* "Part I–V" and `PROTOCOL.md` in the docstrings refer to an internal analysis protocol.
+* Some names contain `amass` for historical reasons. The training data are the marker-enhancer
+  datasets of Falisse et al. (2025), not AMASS.
+* The input of a network is a window of 60 frames at 60 Hz of the 20 keypoints, in metres, y up,
+  centred on the mid-hip. The landmarks are centred on the mid-point of the two ASIS.
 
 ## License and third-party material
 
-The code is released under the Apache License 2.0 (see `LICENSE` and `NOTICE`). The trained
-models were trained on the public marker-enhancer data; users of the models and of the data
-should cite the marker-enhancer paper and the publications of the original datasets listed in the
-[marker-enhancer repository](https://github.com/stanfordnmbl/marker-enhancer). The OpenCap
+The code is released under the Apache License 2.0 (see `LICENSE` and `NOTICE`). Users of the networks
+and of the data should cite the marker-enhancer paper and the publications of the original datasets,
+listed in the [marker-enhancer repository](https://github.com/stanfordnmbl/marker-enhancer). The
 LabValidation data are subject to the terms of their SimTK release.
 
 ## Citation
 
-If you use this code or the trained models, please cite the paper and this archive (Zenodo,
-doi:10.5281/zenodo.24724266; see `CITATION.cff`), and
+See `CITATION.cff`. The archive of all versions is
+[doi:10.5281/zenodo.24724265](https://doi.org/10.5281/zenodo.24724265). Please also cite
 
 * A. Falisse, S. D. Uhlrich, A. S. Chaudhari, J. L. Hicks, S. L. Delp. Marker data enhancement for
   markerless motion capture. *IEEE Transactions on Biomedical Engineering*, 2025.

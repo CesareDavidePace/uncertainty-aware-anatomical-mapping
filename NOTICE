@@ -1,4 +1,4 @@
-Uncertainty-aware quality control for markerless motion analysis
+Evaluating frame-wise uncertainty in markerless motion analysis
 Copyright 2026 Cesare Davide Pace, Alessandro Marco De Nunzio, Claudio De Stefano,
 Francesco Fontanella, Mario Molinara
 
@@ -13,3 +13,6 @@ datasets themselves are not included; their original publications are listed in 
 The evaluation uses the OpenCap LabValidation dataset (https://simtk.org/projects/opencap;
 S. D. Uhlrich et al., "OpenCap: Human movement dynamics from smartphone videos",
 PLOS Computational Biology, 2023), which is not included.
+
+opencap_eval/oracle_keypoints/reference/LaiUhlrich2022_markers_augmenter.xml is copied from
+opencap-core (https://github.com/stanfordnmbl/opencap-core, Apache License 2.0).

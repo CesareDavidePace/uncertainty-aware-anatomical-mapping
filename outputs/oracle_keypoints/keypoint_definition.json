@@ -1,0 +1,428 @@
+{
+ "source": "stanfordnmbl/marker-enhancer public corpus, 13 datasets, 1 clip per subject, scale factor 1.0",
+ "units": "m, generic LaiUhlrich2022 body frames",
+ "subjects": 257,
+ "torso_excluded_by_dataset": {
+  "9": 30
+ },
+ "keypoints": {
+  "Neck": {
+   "body": "torso",
+   "opencap_core_xml": {
+    "body": "torso",
+    "location": [
+     0.003155,
+     0.3715,
+     0.0
+    ]
+   },
+   "location": [
+    0.00316,
+    0.36854,
+    -0.0
+   ],
+   "n": 227,
+   "median_deviation_mm": 0.00032036848741008817,
+   "max_deviation_mm": 0.001040820899938285,
+   "method": "mapped back per subject"
+  },
+  "RShoulder": {
+   "body": "torso",
+   "opencap_core_xml": {
+    "body": "torso",
+    "location": [
+     0.003155,
+     0.3715,
+     0.17
+    ]
+   },
+   "location": [
+    0.00316,
+    0.36854,
+    0.13954
+   ],
+   "n": 227,
+   "median_deviation_mm": 0.0005291786857790469,
+   "max_deviation_mm": 0.0010529708272136878,
+   "method": "mapped back per subject"
+  },
+  "LShoulder": {
+   "body": "torso",
+   "opencap_core_xml": {
+    "body": "torso",
+    "location": [
+     0.003155,
+     0.3715,
+     -0.17
+    ]
+   },
+   "location": [
+    0.00315,
+    0.36854,
+    -0.13954
+   ],
+   "n": 227,
+   "median_deviation_mm": 0.0005296881121963974,
+   "max_deviation_mm": 0.0010529644238575179,
+   "method": "mapped back per subject"
+  },
+  "RHip": {
+   "body": "pelvis",
+   "opencap_core_xml": {
+    "body": "pelvis",
+    "location": [
+     -0.020276000000000002,
+     -0.07849,
+     0.09476
+    ]
+   },
+   "location": [
+    -0.02519,
+    -0.05374,
+    0.08771
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.0001261767261230343,
+   "max_deviation_mm": 0.0004199984734401866,
+   "method": "mapped back per subject"
+  },
+  "LHip": {
+   "body": "pelvis",
+   "opencap_core_xml": {
+    "body": "pelvis",
+    "location": [
+     -0.020276000000000002,
+     -0.07849,
+     -0.09476
+    ]
+   },
+   "location": [
+    -0.02519,
+    -0.05374,
+    -0.08771
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.00012683550538725413,
+   "max_deviation_mm": 0.0004199210162955542,
+   "method": "mapped back per subject"
+  },
+  "midHip": {
+   "body": "pelvis",
+   "opencap_core_xml": {
+    "body": "pelvis",
+    "location": [
+     -0.020276000000000002,
+     -0.07849,
+     0.0
+    ]
+   },
+   "location": [
+    -0.02519,
+    -0.05374,
+    0.0
+   ],
+   "n": 257,
+   "median_deviation_mm": 5.146241115226683e-05,
+   "max_deviation_mm": 0.0001421514943230242,
+   "method": "mapped back per subject"
+  },
+  "RKnee": {
+   "body": "femur_r",
+   "opencap_core_xml": {
+    "body": "tibia_r",
+    "location": [
+     -0.00808954,
+     -0.0035348,
+     -0.00148474
+    ]
+   },
+   "location": [
+    0.00692,
+    -0.39933,
+    -0.00347
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.00026237880981128716,
+   "max_deviation_mm": 0.0008950551700477918,
+   "method": "mapped back per subject"
+  },
+  "LKnee": {
+   "body": "femur_l",
+   "opencap_core_xml": {
+    "body": "tibia_l",
+    "location": [
+     -0.00808954,
+     -0.0035348,
+     0.00148474
+    ]
+   },
+   "location": [
+    0.00692,
+    -0.39933,
+    0.00347
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.00026694019029377256,
+   "max_deviation_mm": 0.0009068119847249179,
+   "method": "mapped back per subject"
+  },
+  "RAnkle": {
+   "body": "tibia_r",
+   "opencap_core_xml": {
+    "body": "tibia_r",
+    "location": [
+     -0.014,
+     -0.38,
+     0.0075
+    ]
+   },
+   "location": [
+    -0.00985,
+    -0.38799,
+    0.0075
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.00027760459513035,
+   "max_deviation_mm": 0.0008577533227312447,
+   "method": "mapped back per subject"
+  },
+  "LAnkle": {
+   "body": "tibia_l",
+   "opencap_core_xml": {
+    "body": "tibia_l",
+    "location": [
+     -0.014,
+     -0.38,
+     -0.0075
+    ]
+   },
+   "location": [
+    -0.00985,
+    -0.38799,
+    -0.0075
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.0002756396090431114,
+   "max_deviation_mm": 0.0008662572560749385,
+   "method": "mapped back per subject"
+  },
+  "RHeel": {
+   "body": "calcn_r",
+   "opencap_core_xml": {
+    "body": "calcn_r",
+    "location": [
+     0.018205985755086355,
+     0.01,
+     -0.020246741086146904
+    ]
+   },
+   "location": [
+    0.00864,
+    0.01,
+    -0.01195
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.0030752995124434185,
+   "max_deviation_mm": 0.11318520986286937,
+   "method": "mapped back per subject"
+  },
+  "LHeel": {
+   "body": "calcn_l",
+   "opencap_core_xml": {
+    "body": "calcn_l",
+    "location": [
+     0.018205985755086355,
+     0.01,
+     0.020246741086146904
+    ]
+   },
+   "location": [
+    0.00864,
+    0.01,
+    0.01195
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.0030202395832675537,
+   "max_deviation_mm": 0.083454706736694,
+   "method": "mapped back per subject"
+  },
+  "RSmallToe": {
+   "body": "calcn_r",
+   "opencap_core_xml": {
+    "body": "calcn_r",
+    "location": [
+     0.200266,
+     3.68629e-17,
+     0.0404935
+    ]
+   },
+   "location": [
+    0.18918,
+    -0.00351,
+    0.03675
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.0013328659448657804,
+   "max_deviation_mm": 0.045103897574399573,
+   "method": "mapped back per subject"
+  },
+  "LSmallToe": {
+   "body": "calcn_l",
+   "opencap_core_xml": {
+    "body": "calcn_l",
+    "location": [
+     0.200266,
+     3.68629e-17,
+     -0.0404935
+    ]
+   },
+   "location": [
+    0.18918,
+    -0.00351,
+    -0.03675
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.001282610711159848,
+   "max_deviation_mm": 0.03336455826707912,
+   "method": "mapped back per subject"
+  },
+  "RBigToe": {
+   "body": "calcn_r",
+   "opencap_core_xml": {
+    "body": "calcn_r",
+    "location": [
+     0.227575,
+     3.59955e-17,
+     -0.0151851
+    ]
+   },
+   "location": [
+    0.21169,
+    -0.00115,
+    -0.00553
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.0015139285139551975,
+   "max_deviation_mm": 0.05232063983410005,
+   "method": "mapped back per subject"
+  },
+  "LBigToe": {
+   "body": "calcn_l",
+   "opencap_core_xml": {
+    "body": "calcn_l",
+    "location": [
+     0.227575,
+     3.59955e-17,
+     0.0151851
+    ]
+   },
+   "location": [
+    0.21169,
+    -0.00115,
+    0.00553
+   ],
+   "n": 257,
+   "median_deviation_mm": 0.0013854969938590876,
+   "max_deviation_mm": 0.03860233722404527,
+   "method": "mapped back per subject"
+  },
+  "RElbow": {
+   "body": "humerus_r",
+   "opencap_core_xml": {
+    "body": "humerus_r",
+    "location": [
+     0.013144,
+     -0.286273,
+     -0.009595
+    ]
+   },
+   "location": [
+    0.02564,
+    -0.25222,
+    -0.00405
+   ],
+   "n": 163,
+   "median_deviation_mm": 0.006590342129892111,
+   "max_deviation_mm": 0.035586635481084976,
+   "method": "mapped back per subject"
+  },
+  "LElbow": {
+   "body": "humerus_l",
+   "opencap_core_xml": {
+    "body": "humerus_l",
+    "location": [
+     0.013144,
+     -0.286273,
+     0.009595
+    ]
+   },
+   "location": [
+    0.02564,
+    -0.25222,
+    0.00405
+   ],
+   "n": 163,
+   "median_deviation_mm": 0.006006396770136486,
+   "max_deviation_mm": 0.053719234366064676,
+   "method": "mapped back per subject"
+  },
+  "RWrist": {
+   "body": "radius_r",
+   "opencap_core_xml": {
+    "body": "hand_r",
+    "location": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "location": [
+    -0.01457,
+    -0.20936,
+    0.01361
+   ],
+   "n": 163,
+   "median_residual_mm": 0.0016108821994931244,
+   "max_residual_mm": 0.07158525536329896,
+   "method": "one common position fitted on both sides"
+  },
+  "LWrist": {
+   "body": "radius_l",
+   "opencap_core_xml": {
+    "body": "hand_l",
+    "location": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "location": [
+    -0.01457,
+    -0.20936,
+    -0.01361
+   ],
+   "n": 163,
+   "median_residual_mm": 0.0016108821994931244,
+   "max_residual_mm": 0.07158525536329896,
+   "method": "one common position fitted on both sides"
+  }
+ },
+ "wrist_fit_costs": [
+  0.02628809499750811,
+  0.026295299953703003,
+  21.522894963156716,
+  21.523053439893662,
+  21.52310488945162,
+  42.613232415801676,
+  42.66342766271803,
+  42.6754505837349,
+  42.684319700578214,
+  42.6857574595592,
+  97.28949119785946,
+  98.51497994311882,
+  98.75506538397693,
+  98.81899827389043,
+  98.92720701271628,
+  98.94940898084474
+ ]
+}

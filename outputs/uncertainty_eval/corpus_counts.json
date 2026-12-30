@@ -1,0 +1,403 @@
+{
+ "meta": {
+  "filter": "scale factor 1.0; subjects of the split file; clips of 60 frames",
+  "subject": "dataset-subject identifier",
+  "networks_with_log": 15,
+  "networks_without_log": []
+ },
+ "controls": {
+  "configurations_read_data_alike": true,
+  "split_file_as_in_split_error": true,
+  "datasets_as_in_split_error": true,
+  "subjects_as_in_split_error": true,
+  "test_clips_as_in_split_error": true,
+  "clips_as_in_logs": true
+ },
+ "total": {
+  "train": {
+   "clips": 144823,
+   "subjects": 512
+  },
+  "val": {
+   "clips": 17118,
+   "subjects": 51
+  },
+  "test": {
+   "clips": 20329,
+   "subjects": 60
+  }
+ },
+ "all_splits": {
+  "clips": 182270,
+  "subjects": 623
+ },
+ "per_dataset": {
+  "dataset0": {
+   "clips_all_scale_factors": 16895,
+   "clips_scale_1": 3379,
+   "train": {
+    "clips": 2683,
+    "subjects": 8,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 188,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 508,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset10": {
+   "clips_all_scale_factors": 332580,
+   "clips_scale_1": 66516,
+   "train": {
+    "clips": 54369,
+    "subjects": 86,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 4520,
+    "subjects": 6,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 7627,
+    "subjects": 9,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset11": {
+   "clips_all_scale_factors": 37015,
+   "clips_scale_1": 7403,
+   "train": {
+    "clips": 5692,
+    "subjects": 22,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 724,
+    "subjects": 3,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 987,
+    "subjects": 4,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset1": {
+   "clips_all_scale_factors": 69370,
+   "clips_scale_1": 13874,
+   "train": {
+    "clips": 11097,
+    "subjects": 8,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 1394,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 1383,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset23": {
+   "clips_all_scale_factors": 5765,
+   "clips_scale_1": 1153,
+   "train": {
+    "clips": 846,
+    "subjects": 6,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 150,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 157,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset24": {
+   "clips_all_scale_factors": 19465,
+   "clips_scale_1": 3893,
+   "train": {
+    "clips": 3279,
+    "subjects": 41,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 213,
+    "subjects": 3,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 401,
+    "subjects": 5,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset25": {
+   "clips_all_scale_factors": 212015,
+   "clips_scale_1": 42403,
+   "train": {
+    "clips": 32334,
+    "subjects": 9,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 5034,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 5035,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset26": {
+   "clips_all_scale_factors": 7195,
+   "clips_scale_1": 1439,
+   "train": {
+    "clips": 1258,
+    "subjects": 41,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 81,
+    "subjects": 3,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 100,
+    "subjects": 5,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset27": {
+   "clips_all_scale_factors": 112470,
+   "clips_scale_1": 22494,
+   "train": {
+    "clips": 18144,
+    "subjects": 142,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 2482,
+    "subjects": 17,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 1868,
+    "subjects": 16,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset5": {
+   "clips_all_scale_factors": 74625,
+   "clips_scale_1": 14925,
+   "train": {
+    "clips": 11075,
+    "subjects": 6,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 1925,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 1925,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset7": {
+   "clips_all_scale_factors": 8245,
+   "clips_scale_1": 1649,
+   "train": {
+    "clips": 1424,
+    "subjects": 11,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 148,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 77,
+    "subjects": 1,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset8": {
+   "clips_all_scale_factors": 3100,
+   "clips_scale_1": 620,
+   "train": {
+    "clips": 486,
+    "subjects": 14,
+    "subjects_listed_without_clips": 0
+   },
+   "val": {
+    "clips": 83,
+    "subjects": 2,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 51,
+    "subjects": 2,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  },
+  "dataset9": {
+   "clips_all_scale_factors": 12610,
+   "clips_scale_1": 2522,
+   "train": {
+    "clips": 2136,
+    "subjects": 118,
+    "subjects_listed_without_clips": 2
+   },
+   "val": {
+    "clips": 176,
+    "subjects": 11,
+    "subjects_listed_without_clips": 0
+   },
+   "test": {
+    "clips": 210,
+    "subjects": 13,
+    "subjects_listed_without_clips": 0
+   },
+   "clips_in_no_split": 0
+  }
+ },
+ "logs": {
+  "43": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "44": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "45": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "46": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "47": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "48": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "49": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "50": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "51": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "52": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "53": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "54": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "55": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "56": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ],
+  "57": [
+   {
+    "train": 144823,
+    "val": 17118,
+    "test": 20329
+   }
+  ]
+ }
+}

@@ -454,6 +454,10 @@ class AMASSDataModule(pl.LightningDataModule):
             if self.augmentation_config.get("use_augmentation", False):
                 print("\033[95m" + "Data Augmentation is enabled" + "\033[0m")
             
+        # The augmentation pairs left and right points by name, in the canonical order
+        if self.augmentation_config.get("use_augmentation", False) and self.label_order != "canonical":
+            raise ValueError("training augmentation requires label_order='canonical'")
+
         # Check available datasets
         self.load_dataset_to_use()
             
@@ -696,13 +700,10 @@ class AMASSClipDataset(Dataset):
         
         # Apply augmentation if enabled and this is training data
         if self.augmenter is not None and self.is_train:
-            openpose_tensor, anatomical_tensor = self.augmenter.apply_augmentations(
-                openpose_tensor, anatomical_tensor
+            # masks are augmented together with the points (mirroring moves both)
+            openpose_tensor, anatomical_tensor, kp3d_mask, al_mask = self.augmenter.apply_augmentations(
+                openpose_tensor, anatomical_tensor, kp3d_mask, al_mask
             )
-            # Restore padded joints after augmentation to keep masks consistent.
-            openpose_tensor[~kp3d_mask] = 0.0
-            anatomical_tensor[~al_mask] = 0.0
-            
         
         return openpose_tensor, anatomical_tensor, subject_key, anthropometrics, kp3d_mask, al_mask
 

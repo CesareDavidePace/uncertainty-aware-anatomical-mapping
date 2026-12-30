@@ -4,7 +4,7 @@ Does frame uncertainty flag the frames in which the *joint angles* are wrong?
 
 Angles: OpenSim IK (released scaled model and setup, ik_run.py) on
   hyb_en   hybrid system, deep ensemble (landmarks + augmenter mid-ASIS)
-  hyb_mc   hybrid system, MC dropout seed 42
+  hyb_mc   hybrid system, MC dropout, first seed of the series
   en, loo4X ensemble / leave-one-member-out ensembles placed at the video mid-hip
            (joint angles are invariant to a per-frame translation of all markers;
            checked against hyb_en below)

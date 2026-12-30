@@ -34,7 +34,7 @@ from opencap_eval.common import (  # noqa: E402
 
 from lib.paths import ENSEMBLE_SEEDS, MC_SEED, ckpt  # noqa: E402
 
-# Defaults: the models of the paper (MC dropout = seed 42; deep ensemble = seeds 43-47).
+# Defaults: the models of the paper (MC dropout = seed 43; deep ensemble = seeds 43-47).
 MC_CKPT = ckpt(MC_SEED)
 ENSEMBLE_CKPTS = [ckpt(s) for s in ENSEMBLE_SEEDS]
 WIN = 60
@@ -117,7 +117,7 @@ def load_model(path, device):
     except RuntimeError as err:
         if "central directory" in str(err):
             raise RuntimeError(f"Checkpoint is truncated/corrupted: {path}. Re-copy it from the "
-                               f"training server or from the W&B artifact.") from err
+                               f"checkpoints/ folder of the repository.") from err
         raise
     except Exception:
         blob = torch.load(path, map_location=device, weights_only=False)

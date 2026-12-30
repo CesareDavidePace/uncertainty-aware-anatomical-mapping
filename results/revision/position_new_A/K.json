@@ -1,0 +1,32 @@
+{
+ "K": 19,
+ "K_of_each_curve": {
+  "MC variance": 18,
+  "ensemble variance": 19,
+  "MC error": 8,
+  "ensemble error": 10
+ },
+ "rule": " (fixed on 2026-12-22, before computing any validation curve):\n     curves = mean over all validation frames at position p of: MC-dropout variance (mean of the seeds), ensemble variance,\n              MC error (mean of the seeds), ensemble error; 17 lower-body and trunk landmarks;\n     steady value of a curve = its mean over positions 40-59;\n     K = smallest k such that every curve stays within +-10% of its steady value at all positions p >= k.\n     The same K is used for every method. If K >= 40 the steady state is not reached: K is undefined, stop and report.\n   LabValidation is never used to choose K. K = 19 from the published networks also holds for the\n     retrained ones (decided on 2026-12-22, before training them); the rule applied to their own curves is only a sensitivity.\n",
+ "validation_clips": 17118,
+ "mc_seeds": [
+  43,
+  44,
+  45,
+  46,
+  47
+ ],
+ "ens_seeds": [
+  43,
+  44,
+  45,
+  46,
+  47
+ ],
+ "checkpoints": {
+  "43": "checkpoints/lstm_s43.ckpt",
+  "44": "checkpoints/lstm_s44.ckpt",
+  "45": "checkpoints/lstm_s45.ckpt",
+  "46": "checkpoints/lstm_s46.ckpt",
+  "47": "checkpoints/lstm_s47.ckpt"
+ }
+}

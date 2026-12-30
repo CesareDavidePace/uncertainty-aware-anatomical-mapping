@@ -1,0 +1,98 @@
+{
+ "generic_mm": {
+  "ASIS": 256.0,
+  "HJC_markers": 154.51999999999998,
+  "hip_keypoints": 175.42
+ },
+ "scale_z_from_measured_HJC_with_marker_HJC": {
+  "subject2": [
+   1.2779993534612883,
+   1.2779993042861997
+  ],
+  "subject3": [
+   1.225587507407673,
+   1.2255874563753695
+  ],
+  "subject4": [
+   1.2267829982949023,
+   1.2267830004264801
+  ],
+  "subject5": [
+   1.4908620773272045,
+   1.4908620650587108
+  ],
+  "subject6": [
+   1.3362081270489465,
+   1.3362081312181628
+  ],
+  "subject7": [
+   1.2339592653509879,
+   1.2339592563084156
+  ],
+  "subject8": [
+   1.3429163655490493,
+   1.3429163622317504
+  ],
+  "subject9": [
+   1.339378499000503,
+   1.339378493930306
+  ],
+  "subject10": [
+   1.2962229178854847,
+   1.2962229158699476
+  ],
+  "subject11": [
+   1.3809985369753728,
+   1.3809982778167005
+  ]
+ },
+ "HJC_over_height": {
+  "training": {
+   "p5": 0.08094743489625908,
+   "p50": 0.08982452831514035,
+   "p95": 0.10510714768316409
+  },
+  "measured": 0.11683541610107004,
+  "percentile_of_measured": 98.0544747081712
+ },
+ "ASIS_to_HJC_ratio": {
+  "model": 1.6567434636293037,
+  "measured": 1.2527300804005141,
+  "Harrington": 1.3934081944081171
+ },
+ "hip_video_ideal_distance_and_hip_knee_length_mm": {
+  "released": [
+   12.475869403010055,
+   405.9650990053595
+  ],
+  "from_ASIS": [
+   29.381477294978357,
+   406.60748676487424
+  ]
+ },
+ "excluded_body_jump_over_20deg": {
+  "subject4/DJAsym1": 53.43699165986135,
+  "subject4/DJAsym2": 38.591245160249954,
+  "subject4/DJAsym3": 39.878274397419716,
+  "subject5/DJ1": 25.32187039978018,
+  "subject7/DJAsym2": 25.298301902880628,
+  "subject8/DJAsym2": 38.710421843383195,
+  "subject11/DJAsym3": 29.926586259244825
+ },
+ "arm_only_jump_over_20deg_kept": {
+  "subject2/DJ2": 22.667353056384773,
+  "subject3/DJ2": 28.92897002890008,
+  "subject3/DJAsym1": 20.749732922279875,
+  "subject6/DJ3": 38.353659911390345,
+  "subject6/DJAsym2": 96.19069315695742,
+  "subject10/DJ3": 90.37564022342876
+ },
+ "trials": {
+  "total": 160,
+  "under_60_frames": 31,
+  "under_120_frames": 120,
+  "under_60_after_exclusion": 28
+ },
+ "training_subjects_at_or_above_LabValidation_width": 5,
+ "labvalidation_subjects_above_training_p95": 9
+}
